@@ -40,3 +40,10 @@ PerturbDiff 的[公开配置](configs/rawdata_diffusion_sampling.yaml#L39)给出
 - [第一轮问题和回答](agent/record/call1.json)
 - [实际检索词、请求地址、编号和来源](agent/record/observations.json)
 - [第二轮证据和回答](agent/record/call2.json)
+
+
+## 6　独立交叉检索与实测结果
+
+在两轮模型记录归档后，另用 Consensus 检索 “Spectral analysis of diffusion models schedule design data covariance sampling timesteps Benita”。检索返回 10 条题录，第 1 条是 [Benita 等的论文](https://consensus.app/papers/details/w:99d6df05-5b2c-4302-8f97-6c08e6de15da/)。核对其摘要及[原稿](https://arxiv.org/abs/2502.00180v3)，高斯假设和按数据特征设计日程的表述一致。此项补查独立于模型提出的 5 组关键词，也不计入机器初稿的新增条目。
+
+[完整测试](results/test/paired.csv)显示，对照尺度减去全程均匀采样的平均能量距离差为 +0.0279，95% 配对区间为 [0.0161, 0.0398]。即使已找出与先例不同的计算步骤，实测也没有支持它带来额外收益。该结论限定在本文的冻结检查点、给定时间预算与目标面板。

@@ -1,3 +1,17 @@
+# PerturbDiff 课程扩展 · 单细胞扰动预测中的采样选点
+
+**[实验报告](report.md)　[文献综述](related_work.md)　[检索 Agent](agent/)　[测试结果](results/test/)　[验证结果](results/validation/)　[划分核查](results/split.json)**
+
+固定公开权重与 100 步 DDIM 预算，在 Replogle 的 380 个 HepG2 留出扰动上比较五种方法。平均能量距离越小越好。默认前缀为 2.0087，全程均匀为 **1.5182**，单位尺度为 1.5338，对照尺度为 1.5461，直接复制对照为 1.6031。对照尺度法未超过两个全程采样对照。默认前缀的表达变化相关性最高。
+
+- [预先约定的指标和反证条件](course/protocol.md) · [新增采样算法](course/schedule.py) · [逐扰动评分](results/test/scores.csv) · [配对区间](results/test/paired.csv)
+- 安装 Python 和 numpy、scipy、pandas、requests 后，运行 `python -m course.metrics results/test` 复算结果，运行 `python agent/review.py replay` 离线核验文献检索。
+- 按报告附录 B 安装 CUDA 环境后，在 PowerShell 运行 `.\course\run.ps1 -Fetch -Part both` 可从公开输入重新生成验证及测试结果。数据和权重另行下载，联网模型调用独立于实验。
+
+以下保留 [DeepGraphLearning 原仓库](https://github.com/DeepGraphLearning/PerturbDiff) 的说明、作者署名与[许可](LICENSE)。
+
+---
+
 <div align="center">
 
 # PerturbDiff: Functional Diffusion for Single-Cell Perturbation Modeling

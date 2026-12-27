@@ -260,6 +260,7 @@ class PlModel(pl.LightningModule):
         if not self.optimizer_cfg.use_mse_loss:
             losses["loss"] = 0
 
+        # Paper: Eq. (30): this implementation scales MMD, whereas the appendix puts lambda on MSE.
         losses["loss"] += losses["mmd1"] * self.optimizer_cfg.MMD_loss_factor
         return_dict["mmd1"] = losses["mmd1"]
 

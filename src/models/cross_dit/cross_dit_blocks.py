@@ -70,6 +70,7 @@ class MM_DiTBlock(nn.Module):
         dx = modulate(norm1_out, shift_msa, scale_msa)
         dx_control = modulate(cnorm1_out, control_shift_msa, control_scale_msa)
 
+        # Paper: Eq. (28), Sec. 4.5: joint attention after concatenation along features, not cells.
         concat_x = torch.cat([dx, dx_control], dim=-1) # concatenate along feature dimension
         concat_x = self.attn(concat_x)
         dx, dx_control = torch.chunk(concat_x, 2, dim=-1)

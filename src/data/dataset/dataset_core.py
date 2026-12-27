@@ -90,6 +90,7 @@ def collate_fn(dataset, batch):
     if dataset.data_args.use_cell_set is not None:
         s_val = dataset.data_args.use_cell_set
 
+        # Paper: §4.1, Eqs. (1)-(2): keep cells as one empirical sample. No explicit RKHS vector is stored.
         batch_counts = batch_counts.reshape(-1, s_val, batch_counts.shape[-1])
         batch_mapped_counts = batch_mapped_counts.reshape(-1, s_val, batch_mapped_counts.shape[-1])
         pert_var_list = pert_var_list.reshape(-1, s_val)

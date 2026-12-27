@@ -278,6 +278,7 @@ class Cross_DiT(nn.Module):
         x_count = self.final_layer(x, c)
         x_control_count = self.control_final_layer(x_control, c)
 
+        # Paper: Eq. (28), App. B.2: the clean-cell prediction has a nonnegative head.
         x_count = self.output_fn(x_count)
         x_control_count = self.output_fn(x_control_count)
 

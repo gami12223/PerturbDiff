@@ -93,6 +93,7 @@ class GaussianDiffusion(
         self.num_timesteps = int(betas.shape[0])
 
         alphas = 1.0 - betas
+        # Paper: Eqs. (3)-(4), (27): alpha[t] is cumulative. Code index 0 is paper step 1.
         self.alphas_cumprod = np.cumprod(alphas, axis=0)
         self.alphas_cumprod_prev = np.append(1.0, self.alphas_cumprod[:-1])
         self.alphas_cumprod_next = np.append(self.alphas_cumprod[1:], 0.0)
@@ -142,6 +143,7 @@ class GaussianDiffusion(
             * x_t
         )
 
+    # Paper: Eq. (29): subtract the predicted signal and divide by the noise standard deviation.
     def _predict_eps_from_xstart(self, x_t, t, pred_xstart):
         """Execute `_predict_eps_from_xstart` and return values used by downstream logic."""
         return (
@@ -203,6 +205,7 @@ class GaussianDiffusion(
         :return: A tuple (mean, variance, log_variance), all of x_start's shape.
         """
         mean = (
+            # Paper: Eq. (27): noisy cells implement the tractable cell-space forward marginal.
             _extract_into_tensor(self.sqrt_alphas_cumprod, t, x_start.shape) * x_start
         )
         variance = _extract_into_tensor(1.0 - self.alphas_cumprod, t, x_start.shape)

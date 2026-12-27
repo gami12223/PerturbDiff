@@ -118,7 +118,9 @@ class GaussianDiffusionSamplingMixin:
 
             uncond_eps = self._predict_eps_from_xstart(x, t, uncond_output)
             cond_eps = self._predict_eps_from_xstart(x, t, model_output)
+            # Paper: Eq. (35): both predictions retain the same control. Guidance is in noise space.
             guided_eps = (1 + guidance_strength) * cond_eps - guidance_strength * uncond_eps
+            # Paper: Algorithm 2 uses conditional B_theta. The code recovers guided x0 before clipping.
             model_output = self._predict_xstart_from_eps(x, t, guided_eps)
 
             if cond_control_output is not None and uncond_control_output is not None:
@@ -265,6 +267,7 @@ class GaussianDiffusionSamplingMixin:
         alpha_bar_prev = _extract_into_tensor(self.alphas_cumprod_prev, t, x.shape)
         sigma = eta * th.sqrt((1 - alpha_bar_prev) / (1 - alpha_bar)) * th.sqrt(1 - alpha_bar / alpha_bar_prev)
         noise = th.randn_like(x)
+        # Paper: Eq. (34): with eta=0, alpha_bar_prev is the next selected signal level.
         mean_pred = out["pred_xstart"] * th.sqrt(alpha_bar_prev) + th.sqrt(1 - alpha_bar_prev - sigma ** 2) * eps
         nonzero_mask = (t != 0).float().view(-1, *([1] * (len(x.shape) - 1)))
         sample = mean_pred + nonzero_mask * sigma * noise
@@ -563,6 +566,7 @@ class GaussianDiffusionSamplingMixin:
 
         prev_pred = th.zeros_like(img)
         prev_pred_control = None
+        # Paper: Algorithm 2: start_time is a prefix length. A 100-step prefix starts at index 99.
         indices = list(range(start_time))[::-1]
 
         if progress:
@@ -590,6 +594,7 @@ class GaussianDiffusionSamplingMixin:
                 )
                 yield out
                 img = out["sample"]
+                # Paper: Eqs. (33)-(35): this self-condition is the guided, thresholded estimate.
                 prev_pred = out["pred_xstart"]
 
 

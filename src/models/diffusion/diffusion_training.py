@@ -125,6 +125,7 @@ class GaussianDiffusionTrainingMixin:
             noise,
         )
 
+        # Paper: Eqs. (7)-(8), (31)-(32): mean over cells/genes; GeomLoss energy is approximately ED/2.
         terms["mse1"] = mean_flat((target1 - model_output1) ** 2)
         terms["mmd1"] = MMD_loss_fn(target1.type_as(model_output1), model_output1).nanmean()
         terms["mmd1_list"] = MMD_loss_fn(target1.type_as(model_output1).detach(), model_output1.detach())
@@ -180,6 +181,7 @@ class GaussianDiffusionTrainingMixin:
 
         control_input_t = control_input_start
 
+        # Paper: Algorithm 1 retains control. This branch may drop it when enabled by the training config.
         if model.model_cfg.p_drop_control > 0.0 and th.rand(1) < model.model_cfg.p_drop_control:
             control_input_t = th.zeros_like(control_input_t)
 
@@ -191,6 +193,7 @@ class GaussianDiffusionTrainingMixin:
         control_0 = th.zeros_like(control_input_t)
         use_selfcond_now = bool((th.rand(1) > 0.5).item())
 
+        # Paper: Eq. (33): the preliminary estimate is detached, not a second supervised target.
         if use_selfcond_now:
             with th.no_grad():
                 out = self.get_model_output(

@@ -1,0 +1,26 @@
+digraph PD {
+  graph [rankdir=TB, nodesep=.36, ranksep=.50, pad=.19, bgcolor="white", splines=polyline, dpi=155]
+  node [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=13, margin=".17,.11", color="#B0C1CA", fillcolor="#F4F7FA", fontcolor="#163449", penwidth=1.15]
+  edge [color="#607B8C", arrowsize=.72, penwidth=1.45]
+  group [label="原论文 ①   群体分布建模\n用细胞集合近似核均值嵌入", fillcolor="#E0EEF9",color="#658DB0"]
+  train [label="训练时给扰动集合加噪\n学习复原干净表达"]
+  loss [label="原论文 ②   联合损失\n群体 MMD 与细胞 MSE", fillcolor="#E0EEF9",color="#658DB0"]
+  model [label="原论文 ③   MM-DiT 联合注意力\n读取对照、加噪集合与条件",fillcolor="#E0EEF9",color="#658DB0"]
+  baseline [label="同批次对照细胞\n细胞系、扰动、批次标签"]
+  clock [label="本次新增   对照尺度选点\n批次内标准差 → 信噪角弧长\n重算跨步方差，保留原时间索引",fillcolor="#D6F2E8",color="#008570", fontcolor="#005747",penwidth=1.65]
+  ddim [label="推理时从高斯噪声出发\n按所选时刻作 100 次 DDIM 更新"]
+  output [label="预测扰动后细胞群体\n与实测群体逐扰动比较"]
+  {rank=same; group; train; loss}
+  {rank=same; baseline; model}
+  {rank=same; clock; ddim; output}
+  group -> train -> loss [style=dashed]
+  train -> model [style=dashed]
+  model -> loss [style=dashed, constraint=false]
+  baseline -> model
+  baseline -> clock [color="#008570"]
+  model -> ddim
+  clock -> ddim [color="#008570"]
+  ddim -> output
+  group -> baseline [style=invis]
+  loss -> output [style=invis]
+}

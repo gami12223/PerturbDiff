@@ -125,7 +125,7 @@ class GaussianDiffusionTrainingMixin:
             noise,
         )
 
-        # Paper: Eqs. (7)-(8), (31)-(32): mean over cells/genes; GeomLoss energy is approximately ED/2.
+        # Paper: Eqs. (1), (7)-(8), (31)-(32): mean over cells/genes; GeomLoss energy is approximately ED/2.
         terms["mse1"] = mean_flat((target1 - model_output1) ** 2)
         terms["mmd1"] = MMD_loss_fn(target1.type_as(model_output1), model_output1).nanmean()
         terms["mmd1_list"] = MMD_loss_fn(target1.type_as(model_output1).detach(), model_output1.detach())

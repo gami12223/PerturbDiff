@@ -288,7 +288,7 @@ class CovEncoder(nn.Module):
             # Replogle mode: gene embedding
             reprs.append(self.pert_encoder(pert_input))
         elif self.cov_cfg.pert_encoding == "non":
-            # "non" mode: force zero index (useful for pretraining on marginal cells)
+            # Paper: Eq. (9): marginal pretraining can suppress the perturbation label here.
             reprs.append(self.pert_encoder(torch.zeros_like(pert_input, dtype=pert_input.dtype)))
         else:
             # onehot mode: input index +1 (index 0 is reserved for the control type)

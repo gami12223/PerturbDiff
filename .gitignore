@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+/inputs/
+/runs/
+/.cache/
+*.ckpt
+*.h5ad
+*.gguf
+*.pkl
+*.zst
+.env
+/agent/live/

@@ -1,0 +1,44 @@
+[
+  {
+    "title": "PerturbDiff: Functional Diffusion for Single-Cell Perturbation Modeling",
+    "doi": "https://doi.org/10.48550/arxiv.2602.19685",
+    "year": 2026,
+    "url": "https://openalex.org/W7131378487",
+    "authors": [
+      "Xinyu Yuan",
+      "Xixian Liu",
+      "Ya Shi Zhang",
+      "Zuobai Zhang",
+      "Hongyu Guo",
+      "Jian Tang"
+    ],
+    "opening": "Building Virtual Cells that can accurately simulate cellular responses to perturbations is a long-standing goal in systems biology.",
+    "ref": 1
+  },
+  {
+    "title": "Denoising Diffusion Implicit Models",
+    "doi": "https://doi.org/10.48550/arxiv.2010.02502",
+    "year": 2021,
+    "url": "https://openalex.org/W3092442149",
+    "authors": [
+      "Jiaming Song",
+      "Chenlin Meng",
+      "Stefano Ermon"
+    ],
+    "opening": "Denoising diffusion probabilistic models (DDPMs) have achieved high quality image generation without adversarial training, yet they require simulating",
+    "ref": 2
+  },
+  {
+    "title": "Align Your Steps: Optimizing Sampling Schedules in Diffusion Models",
+    "doi": "https://doi.org/10.48550/arxiv.2404.14507",
+    "year": 2024,
+    "url": "https://openalex.org/W4395444137",
+    "authors": [
+      "Amirmojtaba Sabour",
+      "Sanja Fidler",
+      "Karsten Kreis"
+    ],
+    "opening": "Diffusion models (DMs) have established themselves as the state-of-the-art generative modeling approach in the visual domain and beyond.",
+    "ref": 3
+  }
+]

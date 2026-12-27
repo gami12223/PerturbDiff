@@ -1,0 +1,697 @@
+{
+  "search": [
+    {
+      "term": "PerturbDiff",
+      "mode": "title",
+      "time": "2026-12-27T10:18:57+00:00",
+      "url": "https://api.openalex.org/works?per_page=1&select=id%2Cdisplay_name%2Cpublication_year%2Cdoi%2Cauthorships%2Cabstract_inverted_index&filter=title.search%3APerturbDiff",
+      "items": [
+        {
+          "title": "PerturbDiff: Functional Diffusion for Single-Cell Perturbation Modeling",
+          "doi": "https://doi.org/10.48550/arxiv.2602.19685",
+          "year": 2026,
+          "url": "https://openalex.org/W7131378487",
+          "authors": [
+            "Xinyu Yuan",
+            "Xixian Liu",
+            "Ya Shi Zhang",
+            "Zuobai Zhang",
+            "Hongyu Guo",
+            "Jian Tang"
+          ],
+          "opening": "Building Virtual Cells that can accurately simulate cellular responses to perturbations is a long-standing goal in systems biology."
+        }
+      ]
+    },
+    {
+      "term": "Denoising Diffusion Implicit Models",
+      "mode": "title",
+      "time": "2026-12-27T10:18:58+00:00",
+      "url": "https://api.openalex.org/works?per_page=1&select=id%2Cdisplay_name%2Cpublication_year%2Cdoi%2Cauthorships%2Cabstract_inverted_index&filter=title.search%3ADenoising+Diffusion+Implicit+Models",
+      "items": [
+        {
+          "title": "Denoising Diffusion Implicit Models",
+          "doi": "https://doi.org/10.48550/arxiv.2010.02502",
+          "year": 2021,
+          "url": "https://openalex.org/W3092442149",
+          "authors": [
+            "Jiaming Song",
+            "Chenlin Meng",
+            "Stefano Ermon"
+          ],
+          "opening": "Denoising diffusion probabilistic models (DDPMs) have achieved high quality image generation without adversarial training, yet they require simulating"
+        }
+      ]
+    },
+    {
+      "term": "Align Your Steps",
+      "mode": "title",
+      "time": "2026-12-27T10:19:00+00:00",
+      "url": "https://api.openalex.org/works?per_page=1&select=id%2Cdisplay_name%2Cpublication_year%2Cdoi%2Cauthorships%2Cabstract_inverted_index&filter=title.search%3AAlign+Your+Steps",
+      "items": [
+        {
+          "title": "Align Your Steps: Optimizing Sampling Schedules in Diffusion Models",
+          "doi": "https://doi.org/10.48550/arxiv.2404.14507",
+          "year": 2024,
+          "url": "https://openalex.org/W4395444137",
+          "authors": [
+            "Amirmojtaba Sabour",
+            "Sanja Fidler",
+            "Karsten Kreis"
+          ],
+          "opening": "Diffusion models (DMs) have established themselves as the state-of-the-art generative modeling approach in the visual domain and beyond."
+        }
+      ]
+    },
+    {
+      "term": "diffusion sampling schedule variance spectrum",
+      "mode": "title",
+      "time": "2026-12-27T10:19:06+00:00",
+      "url": "https://api.openalex.org/works?per_page=3&select=id%2Cdisplay_name%2Cpublication_year%2Cdoi%2Cauthorships%2Cabstract_inverted_index&filter=title.search%3Adiffusion+sampling+schedule+variance+spectrum",
+      "items": []
+    },
+    {
+      "term": "diffusion sampling schedule variance spectrum",
+      "mode": "search",
+      "time": "2026-12-27T10:19:09+00:00",
+      "url": "https://api.openalex.org/works?per_page=3&select=id%2Cdisplay_name%2Cpublication_year%2Cdoi%2Cauthorships%2Cabstract_inverted_index&search=diffusion+sampling+schedule+variance+spectrum",
+      "items": [
+        {
+          "title": "Generative diffusion surrogates with analytical variance schedule",
+          "doi": "https://doi.org/10.1038/s41467-026-77769-6",
+          "year": 2026,
+          "url": "https://openalex.org/W7207669733",
+          "authors": [
+            "Patrick Reichherzer",
+            "G. Gregori",
+            "David N. Hosking",
+            "Subir Sarkar"
+          ],
+          "opening": "Stochastic transport describes physical systems in which an initially structured distribution spreads under unresolved forcing, scattering, or heterogeneous"
+        },
+        {
+          "title": "StableNormal: Reducing Diffusion Variance for Stable and Sharp Normal",
+          "doi": "https://doi.org/10.1145/3687971",
+          "year": 2024,
+          "url": "https://openalex.org/W4404526392",
+          "authors": [
+            "Chongjie Ye",
+            "Lingteng Qiu",
+            "Xiaodong Gu",
+            "Qi Zuo",
+            "Yushuang Wu",
+            "Zilong Dong",
+            "Liefeng Bo",
+            "Yuliang Xiu"
+          ],
+          "opening": "This work addresses the challenge of high-quality surface normal estimation from monocular colored inputs (i.e., images and videos),"
+        },
+        {
+          "title": "Fast-Tactical Diffusion for On-Board AAV Spectrum-Level Signal Deception",
+          "doi": "https://doi.org/10.1109/jiot.2026.3669156",
+          "year": 2026,
+          "url": "https://openalex.org/W7133209790",
+          "authors": [
+            "Lin Xu",
+            "Yushuai Wu",
+            "Zeyu Zhang",
+            "Lingyun Feng",
+            "Chao Zhu",
+            "Fangxin Wang",
+            "Jianping An"
+          ],
+          "opening": "Spectrum deception has found broad utility across multiple domains, including electronic warfare, tactical counter-measures, and adversarial sensing suppression."
+        }
+      ]
+    },
+    {
+      "term": "noise schedule mismatch training inference",
+      "mode": "title",
+      "time": "2026-12-27T10:19:11+00:00",
+      "url": "https://api.openalex.org/works?per_page=3&select=id%2Cdisplay_name%2Cpublication_year%2Cdoi%2Cauthorships%2Cabstract_inverted_index&filter=title.search%3Anoise+schedule+mismatch+training+inference",
+      "items": []
+    },
+    {
+      "term": "noise schedule mismatch training inference",
+      "mode": "search",
+      "time": "2026-12-27T10:19:12+00:00",
+      "url": "https://api.openalex.org/works?per_page=3&select=id%2Cdisplay_name%2Cpublication_year%2Cdoi%2Cauthorships%2Cabstract_inverted_index&search=noise+schedule+mismatch+training+inference",
+      "items": [
+        {
+          "title": "Beyond Precision: Training-Inference Mismatch is an Optimization Problem and Simple LR Scheduling Fixes It",
+          "doi": "https://doi.org/10.48550/arxiv.2602.01826",
+          "year": 2026,
+          "url": "https://openalex.org/W7127418029",
+          "authors": [
+            "Yaxiang Zhang",
+            "Yingru Li",
+            "Jiacai Liu",
+            "Jiawei Xu",
+            "Ziniu Li",
+            "Qian Liu",
+            "Haoyuan Li"
+          ],
+          "opening": "Reinforcement Learning (RL) for training Large Language Models is notoriously unstable. While recent studies attribute this to \"training"
+        },
+        {
+          "title": "Noise Scheduling as Information-Guided Allocation in Diffusion Training",
+          "doi": "https://doi.org/10.48550/arxiv.2602.18647",
+          "year": 2026,
+          "url": "https://openalex.org/W7131286332",
+          "authors": [
+            "Gabriel Raya",
+            "Bac Nguyen",
+            "Georgios Batzolis",
+            "Yuhta Takida",
+            "Dejan Dejan Stančević",
+            "Naoki Murata",
+            "Chieh-Hsin Lai",
+            "Yuki Mitsufuji"
+          ],
+          "opening": "We introduce InfoNoise, an online adaptive noise schedule for diffusion training that reallocates optimization effort toward noise levels"
+        },
+        {
+          "title": "DSA-Diff: Dynamic schedule alignment for training-Inference consistent modality translation in x-prediction diffusion model",
+          "doi": "https://doi.org/10.1016/j.neunet.2026.108611",
+          "year": 2026,
+          "url": "https://openalex.org/W7124448801",
+          "authors": [
+            "Xianhua Zeng",
+            "Yixin Xiang",
+            "Jian Zhang",
+            "Bowen Lu"
+          ],
+          "opening": ""
+        }
+      ]
+    },
+    {
+      "term": "single cell diffusion sampling steps",
+      "mode": "title",
+      "time": "2026-12-27T10:19:14+00:00",
+      "url": "https://api.openalex.org/works?per_page=3&select=id%2Cdisplay_name%2Cpublication_year%2Cdoi%2Cauthorships%2Cabstract_inverted_index&filter=title.search%3Asingle+cell+diffusion+sampling+steps",
+      "items": []
+    },
+    {
+      "term": "single cell diffusion sampling steps",
+      "mode": "search",
+      "time": "2026-12-27T10:19:16+00:00",
+      "url": "https://api.openalex.org/works?per_page=3&select=id%2Cdisplay_name%2Cpublication_year%2Cdoi%2Cauthorships%2Cabstract_inverted_index&search=single+cell+diffusion+sampling+steps",
+      "items": [
+        {
+          "title": "scRDiT: Generating Single-cell RNA-seq Data by Diffusion Transformers and Accelerating Sampling",
+          "doi": "https://doi.org/10.1007/s12539-025-00688-5",
+          "year": 2025,
+          "url": "https://openalex.org/W4407839462",
+          "authors": [
+            "Shengze Dong",
+            "Zhuorui Cui",
+            "Ding Liu",
+            "Jinzhi Lei"
+          ],
+          "opening": ""
+        },
+        {
+          "title": "A diffusion-based microfluidic device for single-cell RNA-seq",
+          "doi": "https://doi.org/10.1039/c8lc00967h",
+          "year": 2019,
+          "url": "https://openalex.org/W2915308522",
+          "authors": [
+            "Mimosa Sarma",
+            "Jiyoung Lee",
+            "Sai Ma",
+            "Song Li",
+            "Chang Lu"
+          ],
+          "opening": "Microfluidic devices provide a low-input and efficient platform for single-cell RNA-seq (scRNA-seq). Existing microfluidic devices have a complicated"
+        },
+        {
+          "title": "Recovering Gene Interactions from Single-Cell Data Using Data Diffusion",
+          "doi": "https://doi.org/10.1016/j.cell.2018.05.061",
+          "year": 2018,
+          "url": "https://openalex.org/W2805619986",
+          "authors": [
+            "David van Dijk",
+            "Roshan Sharma",
+            "Juozas Nainys",
+            "Kristina M. Yim",
+            "Pooja Kathail",
+            "Ambrose J. Carr",
+            "Cassandra Burdziak",
+            "Kevin R. Moon"
+          ],
+          "opening": ""
+        }
+      ]
+    },
+    {
+      "term": "optimal discretization diffusion reverse process",
+      "mode": "title",
+      "time": "2026-12-27T10:19:17+00:00",
+      "url": "https://api.openalex.org/works?per_page=3&select=id%2Cdisplay_name%2Cpublication_year%2Cdoi%2Cauthorships%2Cabstract_inverted_index&filter=title.search%3Aoptimal+discretization+diffusion+reverse+process",
+      "items": []
+    },
+    {
+      "term": "optimal discretization diffusion reverse process",
+      "mode": "search",
+      "time": "2026-12-27T10:19:18+00:00",
+      "url": "https://api.openalex.org/works?per_page=3&select=id%2Cdisplay_name%2Cpublication_year%2Cdoi%2Cauthorships%2Cabstract_inverted_index&search=optimal+discretization+diffusion+reverse+process",
+      "items": [
+        {
+          "title": "An approximation scheme for the optimal control of diffusion processes",
+          "doi": "https://doi.org/10.1051/m2an/1995290100971",
+          "year": 1995,
+          "url": "https://openalex.org/W61439753",
+          "authors": [
+            "Fabio Camilli",
+            "Maurizio Falcone"
+          ],
+          "opening": "An approximation scheme for the optimal control of diffusion processes"
+        },
+        {
+          "title": "Score-based Continuous-time Discrete Diffusion Models",
+          "doi": "https://doi.org/10.48550/arxiv.2211.16750",
+          "year": 2023,
+          "url": "https://openalex.org/W4310558019",
+          "authors": [
+            "Haoran Sun",
+            "Lijun Yu",
+            "Bo Dai",
+            "Dale Schuurmans",
+            "Hanjun Dai"
+          ],
+          "opening": "Score-based modeling through stochastic differential equations (SDEs) has provided a new perspective on diffusion models, and demonstrated superior"
+        },
+        {
+          "title": "Continuous-discrete smoothing of diffusions",
+          "doi": "https://doi.org/10.1214/21-ejs1894",
+          "year": 2021,
+          "url": "https://openalex.org/W2772813568",
+          "authors": [
+            "Marcin Mider",
+            "Moritz Schauer",
+            "Frank van der Meulen"
+          ],
+          "opening": "Suppose X is a multivariate diffusion process that is observed discretely in time. At each observation time, a"
+        }
+      ]
+    },
+    {
+      "term": "batch centered gene variance diffusion",
+      "mode": "title",
+      "time": "2026-12-27T10:19:22+00:00",
+      "url": "https://api.openalex.org/works?per_page=3&select=id%2Cdisplay_name%2Cpublication_year%2Cdoi%2Cauthorships%2Cabstract_inverted_index&filter=title.search%3Abatch+centered+gene+variance+diffusion",
+      "items": []
+    },
+    {
+      "term": "batch centered gene variance diffusion",
+      "mode": "search",
+      "time": "2026-12-27T10:19:25+00:00",
+      "url": "https://api.openalex.org/works?per_page=3&select=id%2Cdisplay_name%2Cpublication_year%2Cdoi%2Cauthorships%2Cabstract_inverted_index&search=batch+centered+gene+variance+diffusion",
+      "items": [
+        {
+          "title": "A survey of scheduling with parallel batch (p-batch) processing",
+          "doi": "https://doi.org/10.1016/j.ejor.2021.06.012",
+          "year": 2021,
+          "url": "https://openalex.org/W3175546025",
+          "authors": [
+            "John W. Fowler",
+            "Lars Mönch"
+          ],
+          "opening": "Multiple jobs are processed simultaneously on a given batch processing machine in parallel batching. The resulting batch is"
+        },
+        {
+          "title": "Graph Diffusion Network for Drug-Gene Prediction",
+          "doi": "https://doi.org/10.48550/arxiv.2502.09335",
+          "year": 2025,
+          "url": "https://openalex.org/W4407576025",
+          "authors": [
+            "Jiayang Wu",
+            "Wensheng Gan",
+            "Philip S. Yu"
+          ],
+          "opening": "Predicting drug-gene associations is crucial for drug development and disease treatment. While graph neural networks (GNN) have shown"
+        },
+        {
+          "title": "Diffusion Generative Modeling for Spatially Resolved Gene Expression Inference from Histology Images",
+          "doi": "https://doi.org/10.48550/arxiv.2501.15598",
+          "year": 2025,
+          "url": "https://openalex.org/W4406880796",
+          "authors": [
+            "Si-Chen Zhu",
+            "Yuchen Zhu",
+            "Molei Tao",
+            "Peng Qiu"
+          ],
+          "opening": "Spatial Transcriptomics (ST) allows a high-resolution measurement of RNA sequence abundance by systematically connecting cell morphology depicted in"
+        }
+      ]
+    },
+    {
+      "term": "Common Diffusion Noise Schedules",
+      "mode": "title",
+      "time": "2026-12-27T10:19:26+00:00",
+      "url": "https://api.openalex.org/works?per_page=1&select=id%2Cdisplay_name%2Cpublication_year%2Cdoi%2Cauthorships%2Cabstract_inverted_index&filter=title.search%3ACommon+Diffusion+Noise+Schedules",
+      "items": [
+        {
+          "title": "Common Diffusion Noise Schedules and Sample Steps are Flawed",
+          "doi": "https://doi.org/10.1109/wacv57701.2024.00532",
+          "year": 2024,
+          "url": "https://openalex.org/W4394625831",
+          "authors": [
+            "Shanchuan Lin",
+            "Bingchen Liu",
+            "Jiashi Li",
+            "Xiao Yuan Yang"
+          ],
+          "opening": "We discover that common diffusion noise schedules do not enforce the last timestep to have zero signal-to-noise ratio"
+        }
+      ]
+    },
+    {
+      "term": "Spectral Analysis of Diffusion Models",
+      "mode": "title",
+      "time": "2026-12-27T10:19:28+00:00",
+      "url": "https://api.openalex.org/works?per_page=1&select=id%2Cdisplay_name%2Cpublication_year%2Cdoi%2Cauthorships%2Cabstract_inverted_index&filter=title.search%3ASpectral+Analysis+of+Diffusion+Models",
+      "items": [
+        {
+          "title": "Spectral Analysis of Diffusion Models with Application to Schedule Design",
+          "doi": "https://doi.org/10.52202/085713-0077",
+          "year": 2025,
+          "url": "https://openalex.org/W7197047558",
+          "authors": [
+            "Roi Benita",
+            "Miki Elad",
+            "Yossi Keshet"
+          ],
+          "opening": "Diffusion models (DMs) have emerged as powerful tools for modeling complex data distributions and generating realistic new samples."
+        }
+      ]
+    }
+  ],
+  "model_new": 15,
+  "sources": [
+    {
+      "title": "PerturbDiff: Functional Diffusion for Single-Cell Perturbation Modeling",
+      "doi": "https://doi.org/10.48550/arxiv.2602.19685",
+      "year": 2026,
+      "url": "https://openalex.org/W7131378487",
+      "authors": [
+        "Xinyu Yuan",
+        "Xixian Liu",
+        "Ya Shi Zhang",
+        "Zuobai Zhang",
+        "Hongyu Guo",
+        "Jian Tang"
+      ],
+      "opening": "Building Virtual Cells that can accurately simulate cellular responses to perturbations is a long-standing goal in systems biology.",
+      "ref": 1
+    },
+    {
+      "title": "Denoising Diffusion Implicit Models",
+      "doi": "https://doi.org/10.48550/arxiv.2010.02502",
+      "year": 2021,
+      "url": "https://openalex.org/W3092442149",
+      "authors": [
+        "Jiaming Song",
+        "Chenlin Meng",
+        "Stefano Ermon"
+      ],
+      "opening": "Denoising diffusion probabilistic models (DDPMs) have achieved high quality image generation without adversarial training, yet they require simulating",
+      "ref": 2
+    },
+    {
+      "title": "Align Your Steps: Optimizing Sampling Schedules in Diffusion Models",
+      "doi": "https://doi.org/10.48550/arxiv.2404.14507",
+      "year": 2024,
+      "url": "https://openalex.org/W4395444137",
+      "authors": [
+        "Amirmojtaba Sabour",
+        "Sanja Fidler",
+        "Karsten Kreis"
+      ],
+      "opening": "Diffusion models (DMs) have established themselves as the state-of-the-art generative modeling approach in the visual domain and beyond.",
+      "ref": 3
+    },
+    {
+      "title": "Generative diffusion surrogates with analytical variance schedule",
+      "doi": "https://doi.org/10.1038/s41467-026-77769-6",
+      "year": 2026,
+      "url": "https://openalex.org/W7207669733",
+      "authors": [
+        "Patrick Reichherzer",
+        "G. Gregori",
+        "David N. Hosking",
+        "Subir Sarkar"
+      ],
+      "opening": "Stochastic transport describes physical systems in which an initially structured distribution spreads under unresolved forcing, scattering, or heterogeneous",
+      "ref": 4
+    },
+    {
+      "title": "StableNormal: Reducing Diffusion Variance for Stable and Sharp Normal",
+      "doi": "https://doi.org/10.1145/3687971",
+      "year": 2024,
+      "url": "https://openalex.org/W4404526392",
+      "authors": [
+        "Chongjie Ye",
+        "Lingteng Qiu",
+        "Xiaodong Gu",
+        "Qi Zuo",
+        "Yushuang Wu",
+        "Zilong Dong",
+        "Liefeng Bo",
+        "Yuliang Xiu"
+      ],
+      "opening": "This work addresses the challenge of high-quality surface normal estimation from monocular colored inputs (i.e., images and videos),",
+      "ref": 5
+    },
+    {
+      "title": "Fast-Tactical Diffusion for On-Board AAV Spectrum-Level Signal Deception",
+      "doi": "https://doi.org/10.1109/jiot.2026.3669156",
+      "year": 2026,
+      "url": "https://openalex.org/W7133209790",
+      "authors": [
+        "Lin Xu",
+        "Yushuai Wu",
+        "Zeyu Zhang",
+        "Lingyun Feng",
+        "Chao Zhu",
+        "Fangxin Wang",
+        "Jianping An"
+      ],
+      "opening": "Spectrum deception has found broad utility across multiple domains, including electronic warfare, tactical counter-measures, and adversarial sensing suppression.",
+      "ref": 6
+    },
+    {
+      "title": "Beyond Precision: Training-Inference Mismatch is an Optimization Problem and Simple LR Scheduling Fixes It",
+      "doi": "https://doi.org/10.48550/arxiv.2602.01826",
+      "year": 2026,
+      "url": "https://openalex.org/W7127418029",
+      "authors": [
+        "Yaxiang Zhang",
+        "Yingru Li",
+        "Jiacai Liu",
+        "Jiawei Xu",
+        "Ziniu Li",
+        "Qian Liu",
+        "Haoyuan Li"
+      ],
+      "opening": "Reinforcement Learning (RL) for training Large Language Models is notoriously unstable. While recent studies attribute this to \"training",
+      "ref": 7
+    },
+    {
+      "title": "Noise Scheduling as Information-Guided Allocation in Diffusion Training",
+      "doi": "https://doi.org/10.48550/arxiv.2602.18647",
+      "year": 2026,
+      "url": "https://openalex.org/W7131286332",
+      "authors": [
+        "Gabriel Raya",
+        "Bac Nguyen",
+        "Georgios Batzolis",
+        "Yuhta Takida",
+        "Dejan Dejan Stančević",
+        "Naoki Murata",
+        "Chieh-Hsin Lai",
+        "Yuki Mitsufuji"
+      ],
+      "opening": "We introduce InfoNoise, an online adaptive noise schedule for diffusion training that reallocates optimization effort toward noise levels",
+      "ref": 8
+    },
+    {
+      "title": "DSA-Diff: Dynamic schedule alignment for training-Inference consistent modality translation in x-prediction diffusion model",
+      "doi": "https://doi.org/10.1016/j.neunet.2026.108611",
+      "year": 2026,
+      "url": "https://openalex.org/W7124448801",
+      "authors": [
+        "Xianhua Zeng",
+        "Yixin Xiang",
+        "Jian Zhang",
+        "Bowen Lu"
+      ],
+      "opening": "",
+      "ref": 9
+    },
+    {
+      "title": "scRDiT: Generating Single-cell RNA-seq Data by Diffusion Transformers and Accelerating Sampling",
+      "doi": "https://doi.org/10.1007/s12539-025-00688-5",
+      "year": 2025,
+      "url": "https://openalex.org/W4407839462",
+      "authors": [
+        "Shengze Dong",
+        "Zhuorui Cui",
+        "Ding Liu",
+        "Jinzhi Lei"
+      ],
+      "opening": "",
+      "ref": 10
+    },
+    {
+      "title": "A diffusion-based microfluidic device for single-cell RNA-seq",
+      "doi": "https://doi.org/10.1039/c8lc00967h",
+      "year": 2019,
+      "url": "https://openalex.org/W2915308522",
+      "authors": [
+        "Mimosa Sarma",
+        "Jiyoung Lee",
+        "Sai Ma",
+        "Song Li",
+        "Chang Lu"
+      ],
+      "opening": "Microfluidic devices provide a low-input and efficient platform for single-cell RNA-seq (scRNA-seq). Existing microfluidic devices have a complicated",
+      "ref": 11
+    },
+    {
+      "title": "Recovering Gene Interactions from Single-Cell Data Using Data Diffusion",
+      "doi": "https://doi.org/10.1016/j.cell.2018.05.061",
+      "year": 2018,
+      "url": "https://openalex.org/W2805619986",
+      "authors": [
+        "David van Dijk",
+        "Roshan Sharma",
+        "Juozas Nainys",
+        "Kristina M. Yim",
+        "Pooja Kathail",
+        "Ambrose J. Carr",
+        "Cassandra Burdziak",
+        "Kevin R. Moon"
+      ],
+      "opening": "",
+      "ref": 12
+    },
+    {
+      "title": "An approximation scheme for the optimal control of diffusion processes",
+      "doi": "https://doi.org/10.1051/m2an/1995290100971",
+      "year": 1995,
+      "url": "https://openalex.org/W61439753",
+      "authors": [
+        "Fabio Camilli",
+        "Maurizio Falcone"
+      ],
+      "opening": "An approximation scheme for the optimal control of diffusion processes",
+      "ref": 13
+    },
+    {
+      "title": "Score-based Continuous-time Discrete Diffusion Models",
+      "doi": "https://doi.org/10.48550/arxiv.2211.16750",
+      "year": 2023,
+      "url": "https://openalex.org/W4310558019",
+      "authors": [
+        "Haoran Sun",
+        "Lijun Yu",
+        "Bo Dai",
+        "Dale Schuurmans",
+        "Hanjun Dai"
+      ],
+      "opening": "Score-based modeling through stochastic differential equations (SDEs) has provided a new perspective on diffusion models, and demonstrated superior",
+      "ref": 14
+    },
+    {
+      "title": "Continuous-discrete smoothing of diffusions",
+      "doi": "https://doi.org/10.1214/21-ejs1894",
+      "year": 2021,
+      "url": "https://openalex.org/W2772813568",
+      "authors": [
+        "Marcin Mider",
+        "Moritz Schauer",
+        "Frank van der Meulen"
+      ],
+      "opening": "Suppose X is a multivariate diffusion process that is observed discretely in time. At each observation time, a",
+      "ref": 15
+    },
+    {
+      "title": "A survey of scheduling with parallel batch (p-batch) processing",
+      "doi": "https://doi.org/10.1016/j.ejor.2021.06.012",
+      "year": 2021,
+      "url": "https://openalex.org/W3175546025",
+      "authors": [
+        "John W. Fowler",
+        "Lars Mönch"
+      ],
+      "opening": "Multiple jobs are processed simultaneously on a given batch processing machine in parallel batching. The resulting batch is",
+      "ref": 16
+    },
+    {
+      "title": "Graph Diffusion Network for Drug-Gene Prediction",
+      "doi": "https://doi.org/10.48550/arxiv.2502.09335",
+      "year": 2025,
+      "url": "https://openalex.org/W4407576025",
+      "authors": [
+        "Jiayang Wu",
+        "Wensheng Gan",
+        "Philip S. Yu"
+      ],
+      "opening": "Predicting drug-gene associations is crucial for drug development and disease treatment. While graph neural networks (GNN) have shown",
+      "ref": 17
+    },
+    {
+      "title": "Diffusion Generative Modeling for Spatially Resolved Gene Expression Inference from Histology Images",
+      "doi": "https://doi.org/10.48550/arxiv.2501.15598",
+      "year": 2025,
+      "url": "https://openalex.org/W4406880796",
+      "authors": [
+        "Si-Chen Zhu",
+        "Yuchen Zhu",
+        "Molei Tao",
+        "Peng Qiu"
+      ],
+      "opening": "Spatial Transcriptomics (ST) allows a high-resolution measurement of RNA sequence abundance by systematically connecting cell morphology depicted in",
+      "ref": 18
+    },
+    {
+      "title": "Common Diffusion Noise Schedules and Sample Steps are Flawed",
+      "doi": "https://doi.org/10.1109/wacv57701.2024.00532",
+      "year": 2024,
+      "url": "https://openalex.org/W4394625831",
+      "authors": [
+        "Shanchuan Lin",
+        "Bingchen Liu",
+        "Jiashi Li",
+        "Xiao Yuan Yang"
+      ],
+      "opening": "We discover that common diffusion noise schedules do not enforce the last timestep to have zero signal-to-noise ratio",
+      "ref": 19
+    },
+    {
+      "title": "Spectral Analysis of Diffusion Models with Application to Schedule Design",
+      "doi": "https://doi.org/10.52202/085713-0077",
+      "year": 2025,
+      "url": "https://openalex.org/W7197047558",
+      "authors": [
+        "Roi Benita",
+        "Miki Elad",
+        "Yossi Keshet"
+      ],
+      "opening": "Diffusion models (DMs) have emerged as powerful tools for modeling complex data distributions and generating realistic new samples.",
+      "ref": 20
+    },
+    {
+      "title": "Image-specific tuning of diffusion models for inverse problems and conditional control image generation",
+      "url": "https://patents.google.com/patent/US20260195598A1/en",
+      "opening": "该公开申请讨论逆问题中的不均匀采样与逐步学习保真权重，低噪声阶段可增配步数。",
+      "year": 2026,
+      "source": "Public abstract and description, checked independently, local summary",
+      "checked": "2026-12-27",
+      "ref": 21
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "upstream_split_row_match": true,
+  "total": 643413,
+  "train_treated": 572545,
+  "controls": 39165,
+  "train_target_treated": 59937,
+  "train_target_perturbations": 900,
+  "controls_target": 4976,
+  "holdout": [
+    "hepg2"
+  ],
+  "validation": {
+    "requested_labels": 104,
+    "cells": 4825,
+    "perturbations": 60,
+    "batches": 56,
+    "seen_in_other_lines": 58,
+    "groups": 2109,
+    "cell_count_quantiles": [
+      30.0,
+      39.0,
+      56.5,
+      73.75,
+      455.0
+    ],
+    "cells_per_group_max": 19,
+    "single_cell_groups": 1008,
+    "sets": 2109
+  },
+  "test": {
+    "requested_labels": 624,
+    "cells": 26878,
+    "perturbations": 380,
+    "batches": 56,
+    "seen_in_other_lines": 372,
+    "groups": 13219,
+    "cell_count_quantiles": [
+      30.0,
+      40.0,
+      54.5,
+      75.0,
+      433.0
+    ],
+    "cells_per_group_max": 22,
+    "single_cell_groups": 6506,
+    "sets": 13219
+  }
+}

@@ -21,13 +21,21 @@ function Invoke-CourseModule {
 if($Fetch){
     Invoke-CourseModule course.assets @('--download')
     Invoke-CourseModule course.prepare
+    Invoke-CourseModule course.audit @('--out',"$Out/split.json")
 }
 Invoke-CourseModule course.check
-if($Part -eq 'smoke'){
+if($Part -in 'smoke','both'){
     Invoke-CourseModule course.frozen
-} else {
+}
+if($Part -ne 'smoke'){
     Invoke-CourseModule course.evaluate @($Part,'--batch',"$Batch",'--out',$Out)
+    foreach($Split in 'validation','test'){
+        if($Part -in 'both',$Split){
+            Invoke-CourseModule course.metrics @("$Out/$Split")
+            Invoke-CourseModule course.diagnostics @("$Out/$Split")
+        }
+    }
     if($Part -in 'both','test'){
-        Invoke-CourseModule course.metrics @("$Out/test")
+        Invoke-CourseModule course.figures @('--root',"$Out/test",'--out',"$Out/figures")
     }
 }

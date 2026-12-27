@@ -37,7 +37,7 @@ def evaluate(net, part, seed, batch_size, dest, preview=False):
                "cuda":torch.version.cuda, "python":platform.python_version(),
                "seed":seed,"part":part,"sets":len(groups),"real_cells":len(idx),
                "n_genes":2000,"set_size":32,"steps":100,"cfg":1,"eta":0,
-               "precision":"CUDA autocast float16, float32 sampler state",
+               "precision":"CUDA autocast bfloat16, float32 sampler state",
                "control_sd_quantiles":np.quantile(sd,[0,.25,.5,.75,1]).tolist(),
                "timesteps_descending":{k:v[::-1].tolist() for k,v in paths.items()},
                "batch_size":batch_size,"seconds":{},"peak_MiB":{}}
@@ -52,7 +52,7 @@ def evaluate(net, part, seed, batch_size, dest, preview=False):
         for a in range(0,len(groups),batch_size):
             sub = groups[a:a+batch_size]
             cond, noise = tensors(net, sub, pool, ctrl, seed+a)
-            with torch.autocast("cuda",dtype=torch.float16):
+            with torch.autocast("cuda",dtype=torch.bfloat16):
                 if mode == "copy":
                     pred = cond["cont_emb"]
                 elif mode == "upstream":
@@ -61,6 +61,8 @@ def evaluate(net, part, seed, batch_size, dest, preview=False):
                     pred = diffusion.ddim_sample_loop(net.model, noise.shape, self_condition=cond,
                         noise=noise, clip_denoised=True, start_time=100, eta=0., guidance_strength=1.)[0]
             values = pred.float().cpu().numpy()
+            if not np.isfinite(values).all():
+                raise FloatingPointError((part, mode, a))
             for x, (_, _, ids) in zip(values,sub):
                 result[ids] = x[:len(ids)]
             if a==0 or (a//batch_size+1)%10==0 or a+len(sub)==len(groups):
@@ -95,6 +97,8 @@ if __name__ == "__main__":
     p.add_argument("--batch",type=int,default=64)
     p.add_argument("--out",type=Path,default=Path("runs"))
     a = p.parse_args()
+    if not torch.cuda.is_bf16_supported():
+        raise RuntimeError("This protocol needs BF16-capable CUDA hardware.")
     torch.manual_seed(a.seed)
     print("Python",platform.python_version(),"torch",torch.__version__,"CUDA",torch.version.cuda,
           torch.cuda.get_device_name(),flush=True)

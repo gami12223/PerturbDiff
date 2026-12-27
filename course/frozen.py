@@ -86,6 +86,13 @@ def smoke(net):
     print("official DDIM 99..0 | n", len(y), "| s", round(time.perf_counter()-t0, 3),
           "| mean RMSE", float(np.mean((pred.mean(0)-y.mean(0))**2)**0.5),
           "| std ratio", float(pred.std(0).mean()/y.std(0).mean()), flush=True)
+    if torch.cuda.is_bf16_supported():
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            alt = official(net, cond, z).cpu().numpy()
+        approx = np.concatenate([x[:len(row)] for x, (_, _, row) in zip(alt, groups)])
+        assert np.isfinite(approx).all()
+        print("same noise, BF16 | mean RMSE", float(np.mean((approx.mean(0)-y.mean(0))**2)**0.5),
+              "| std ratio", float(approx.std(0).mean()/y.std(0).mean()), flush=True)
     return cond, z, out
 
 

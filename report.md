@@ -63,11 +63,16 @@ B_t=\sqrt{A_t}\,B_0+\sqrt{1-A_t}\,\epsilon,\quad
 设 $x_{ig}$ 是输入尺度上对照细胞 $i$ 的第 $g$ 个基因表达，批次 $b$ 有 $n_b$ 个细胞。先按批次中心化，再合并平方离差。直接用全体方差会把批次均值差也计入细胞内在变异。
 
 ```math
-s_g^2=\frac{\sum_b\sum_{i\in b}(x_{ig}-\bar{x}_{bg})^2}{\sum_b(n_b-1)},\qquad
-\theta_{tg}=\operatorname{atan2}\left(\sqrt{1-A_t},s_g\sqrt{A_t}\right).
+s_g^2=\frac{\sum_b\sum_{i\in b}(x_{ig}-\bar{x}_{bg})^2}{\sum_b(n_b-1)}.
 ```
 
-若干净信号标准差为 $s_g$ 且噪声独立，前向过程中信号项与噪声项的标准差分别为 $s_g\sqrt{A_t}$ 与 $\sqrt{1-A_t}$。因此该角度的正切等于噪声与信号的标准差之比。记 $G_+$ 为非零方差基因集，去掉角度恒定的零方差坐标。将每个训练步各基因角度变化的均方根累加，得到离散曲线长度。
+记 $G_+$ 为批次内方差大于零的基因集合。对每个入选基因，若用 $s_g$ 估计干净信号的标准差，则前向过程中信号项与噪声项的标准差分别为 $s_g\sqrt{A_t}$ 与 $\sqrt{1-A_t}$。用噪声标准差与信号标准差之比的反正切定义信噪角。
+
+```math
+\theta_{tg}=\arctan\left(\frac{\sqrt{1-A_t}}{s_g\sqrt{A_t}}\right),\qquad g\in G_+.
+```
+
+由于 $s_g>0$ 且 $0<A_t<1$，分母为正。上式与[代码中 `np.arctan2` 的写法](course/schedule.py#L31-L36)等价。零方差基因的角度恒定，计算前已排除。将每个训练步各基因角度变化的均方根累加，得到离散曲线长度。
 
 ```math
 L_0=0,\qquad

@@ -9,7 +9,6 @@ from datetime import datetime, timezone
 import json
 import re
 import time
-import requests
 
 HERE = Path(__file__).resolve().parent
 FIRST = ["PerturbDiff", "Denoising Diffusion Implicit Models", "Align Your Steps"]
@@ -31,6 +30,7 @@ def save(path, x):
 
 
 def query(term, mode, limit):
+    import requests
     assert re.fullmatch(r"[A-Za-z0-9 -]{3,85}", term), "unsafe search term"
     params = {"per_page": limit, "select": "id,display_name,publication_year,doi,authorships,abstract_inverted_index"}
     params.update({"filter": "title.search:" + term} if mode == "title" else {"search": term})
@@ -55,6 +55,7 @@ def query(term, mode, limit):
 
 
 def patent():
+    import requests
     from html import unescape
     r = requests.get(PATENT, timeout=50)
     r.raise_for_status()
@@ -75,6 +76,7 @@ def add(rows, items):
 
 
 def ask(prompt, max_tokens, out, turn):
+    import requests
     t0 = time.monotonic()
     body = {"model":"local-qwen3", "messages":[{"role":"system","content":SYSTEM},
         {"role":"user","content":prompt + "\n/no_think"}],
@@ -108,6 +110,7 @@ def evidence(rows):
 
 
 def run(out):
+    import requests
     out.mkdir(parents=True, exist_ok=False)
     trace, rows = [], []
     for word in FIRST:
@@ -156,28 +159,54 @@ def run(out):
     replay(out)
 
 
-def replay(out):
-    read = lambda name: json.loads((out/name).read_text(encoding="utf8"))
-    a,b = [read("call%d.json"%i) for i in (1,2)]
-    obs = read("observations.json")
-    assert all(any(e["term"]==re.sub(r"[^a-zA-Z0-9 -]"," ",q).strip()
-                   for e in obs["search"][3:]) for q in a["answer"]["queries"])
-    assert obs["model_new"] > 0
-    assert evidence(obs["sources"]) in b["request"]["messages"][1]["content"]
-    refs = set(map(int,re.findall(r"\[(\d+)\]",b["answer"]["draft"])))
-    assert refs and min(refs)>0 and max(refs)<=len(obs["sources"]) and max(refs)>3
-    assert b["answer"]["draft"] in (out/"draft.md").read_text(encoding="utf8")
-    print("Verified recorded calls, queries and references. No inference in replay.")
-    print(a["answer"]["queries"], obs["model_new"], "new records")
-    print(b["answer"]["draft"])
+def replay(out, verbose=True):
+    """Validate both calls, including the evidence the model actually received."""
+    def read(name):
+        return json.loads((out/name).read_text(encoding="utf8"))
+
+    a, b = [read("call%d.json" % i) for i in (1, 2)]
+    first, obs = read("first.json"), read("observations.json")
+    rows = obs["sources"]
+    if first != rows[:len(FIRST)] or evidence(first) not in a["request"]["messages"][1]["content"]:
+        raise ValueError("first-round sources or prompt differ")
+    if not all(any(e["term"] == re.sub(r"[^a-zA-Z0-9 -]", " ", q).strip()
+                   for e in obs["search"][len(FIRST):]) for q in a["answer"]["queries"]):
+        raise ValueError("missing model-proposed search")
+    if obs["model_new"] <= 0 or evidence(rows) not in b["request"]["messages"][1]["content"]:
+        raise ValueError("second-round evidence differs")
+    draft = b["answer"]["draft"]
+    refs = set(map(int, re.findall(r"\[(\d+)\]", draft)))
+    if not refs or min(refs) < 1 or not len(FIRST) < max(refs) <= len(rows):
+        raise ValueError("invalid draft citations")
+    if draft not in (out/"draft.md").read_text(encoding="utf8"):
+        raise ValueError("draft does not match second answer")
+    if verbose:
+        print("Verified recorded calls, queries and references. No inference in replay.")
+        print(a["answer"]["queries"], obs["model_new"], "new records")
+        print(draft)
+    return a, b, obs, refs
 
 
 if __name__=="__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode",choices=["live","replay"])
+    ap.add_argument("mode",choices=["live","replay","survey"])
     ap.add_argument("--out",type=Path)
     ap.add_argument("--deepseek", action="store_true", help="two metered Flash calls instead of local Qwen")
+    action = ap.add_mutually_exclusive_group()
+    action.add_argument("--write", action="store_true", help="survey: regenerate the published review")
+    action.add_argument("--check", action="store_true", help="survey: check without writing (default)")
     args=ap.parse_args()
+    if args.mode == "survey":
+        if args.out or args.deepseek:
+            ap.error("survey is offline and uses the published record only")
+        if __package__:
+            from .survey import publish
+        else:
+            from survey import publish
+        publish(HERE.parent, replay(HERE/"record", verbose=False), args.write)
+        raise SystemExit(0)
+    if args.check or args.write:
+        ap.error("--check and --write are for survey only")
     if args.deepseek and args.mode=="live":
         API_KEY = os.environ.get("DEEPSEEK_API_KEY") or getpass.getpass("DeepSeek API key (hidden): ").strip()
         if not API_KEY or not API_KEY.isascii() or not re.fullmatch(r"[A-Za-z0-9_-]+", API_KEY):
